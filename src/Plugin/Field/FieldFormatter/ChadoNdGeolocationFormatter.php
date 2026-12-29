@@ -133,7 +133,7 @@ class ChadoNdGeolocationFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['output_style'] = [
@@ -172,7 +172,7 @@ class ChadoNdGeolocationFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $decimal_places = $this->getSetting('decimal_places');
     $output_style = $this->getSetting('output_style');

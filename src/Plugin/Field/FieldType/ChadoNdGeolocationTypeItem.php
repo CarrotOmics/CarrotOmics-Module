@@ -61,7 +61,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): string {
     // The property that indicates if this field is empty.
     return 'nd_geo_lat';
   }
@@ -69,7 +69,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     // @todo change to description?
     return 'nd_geo_lat';
@@ -97,7 +97,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // CV Term is 'geographic position'.
     $field_settings['termIdSpace'] = 'SIO';
@@ -108,7 +108,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();
     $storage_settings['storage_plugin_settings']['linking_method'] = '';
     $storage_settings['storage_plugin_settings']['linker_table'] = '';
@@ -120,7 +120,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
+  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data): array {
     $elements = parent::storageSettingsForm($form, $form_state, $has_data);
     return $elements;
   }
@@ -128,7 +128,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Retrieve the storage settings.
     $storage_settings = $field_definition->getSetting('storage_plugin_settings');
@@ -137,7 +137,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the various tables and columns needed for this field.
@@ -361,7 +361,7 @@ class ChadoNdGeolocationTypeItem extends ChadoFieldItemBase {
    *
    * @see \Drupal\tripal_chado\TripalField\ChadoFieldItemBase::isCompatible()
    */
-  public function isCompatible(TripalEntityType $entity_type) : bool {
+  public function isCompatible(TripalEntityType $entity_type): bool {
     $compatible = TRUE;
 
     // Get the base table for the content type.
